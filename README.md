@@ -264,6 +264,8 @@ repository. You need an a4sx account for everything except public search. It is 
 can check exactly what it sends before you connect it to your agent. Parts of this project were
 developed with AI assistance (Claude).
 
+a4sx meshes use the open a4sx protocol: spec, test vectors and a conformance suite at [github.com/crossvault/a4sx-protocol](https://github.com/crossvault/a4sx-protocol) (Draft, not independently reviewed).
+
 ## Security
 
 Please report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
