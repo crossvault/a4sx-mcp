@@ -5,8 +5,8 @@
 // command against a fake CLI runner and transcripts in a temp folder. Nothing reaches a network or a shell.
 import * as assert from "assert";
 import * as fs from "fs";
-import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { calls, fakeMemento, resetCalls } from "../fakeVscode";
 import { AGENT_LIST_MAX, agentSdkSessions, SDK_TS_ENTRYPOINT, transcriptEntrypoint } from "../../agentSessions";
 import { CELL_CMD_TEXTS, CellCommandDeps, CONSENT_KEY, machineKey } from "../../cellCommands";
@@ -46,7 +46,7 @@ function harness(cells: unknown[] = [CELL_ROW]): { deps: CellCommandDeps; runs: 
 
 /** A temp projects dir; transcripts as the Agent SDK (or the CLI, or the Claude Code extension) files them. */
 function projects() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-agents-"));
+  const root = makeTmpDir("a4sx-agents-");
   const dir = path.join(root, "projects");
   let clock = Date.parse("2026-11-17T12:00:00Z");
   return {

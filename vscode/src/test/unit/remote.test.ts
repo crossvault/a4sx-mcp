@@ -3,8 +3,8 @@
 // Remote windows (SSH, WSL, dev containers, Codespaces): the extension runs on the remote host there.
 import * as assert from "assert";
 import * as fs from "fs";
-import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { calls, fakeMemento, fakeSecrets, resetCalls } from "../fakeVscode";
 import * as ext from "../../extension";
 import { findCli, type CliLookup } from "../../cli";
@@ -213,7 +213,7 @@ describe("remote windows: a4sx not found", () => {
   // The fallback directories come from os.homedir() of the process the extension runs in; on the
   // remote host that is the remote user's home.
   (process.platform === "win32" ? it.skip : it)("the ~/.local/bin fallback uses the extension host's home directory", () => {
-    const home = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-vscode-home-"));
+    const home = makeTmpDir("a4sx-vscode-home-");
     const bin = path.join(home, ".local", "bin");
     fs.mkdirSync(bin, { recursive: true });
     const exe = path.join(bin, "a4sx");

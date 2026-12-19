@@ -4,6 +4,7 @@
 import * as assert from "assert";
 import * as fs from "fs";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { localCellDescription, localCellTooltip, REGISTRY_TEXTS } from "../../cells";
 import { parseCellsAnswer, REGISTRY_STATES } from "../../cliJson";
 
@@ -68,7 +69,6 @@ describe("#2301 E7: Cells first", () => {
 });
 
 // ---- #2301 E1: Start on this computer, for your own cell on another machine -----------------------------------------
-import * as os from "os";
 import { calls, fakeMemento, resetCalls } from "../fakeVscode";
 import { cellLaunchArgs, startHereArgs } from "../../cells";
 import { hostStatusPoll } from "../../extension";
@@ -89,7 +89,7 @@ function startHereHarness(version = "0.59.7") {
     }
     return { code: 0, stdout: "", stderr: "" };
   };
-  const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-2301-"));
+  const tmp = () => makeTmpDir("a4sx-2301-");
   const provider = new CellsProvider({ resolve: () => ({ kind: "found", path: CLI }), run, server: () => BASE, onState: () => undefined });
   const deps: CellCommandDeps = {
     state: fakeMemento() as any, cliDir: undefined, provider, resolve: () => ({ kind: "found", path: CLI }), run,

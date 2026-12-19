@@ -2,8 +2,8 @@
 // Copyright 2026 crossVault GmbH
 import * as assert from "assert";
 import * as fs from "fs";
-import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { defaultFallbackDirs, findCli } from "../../cli";
 
 describe("findCli", () => {
@@ -12,7 +12,7 @@ describe("findCli", () => {
   let plain: string;
 
   before(() => {
-    dir = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-vscode-test-"));
+    dir = makeTmpDir("a4sx-vscode-test-");
     exe = path.join(dir, "a4sx");
     fs.writeFileSync(exe, "#!/bin/sh\n");
     fs.chmodSync(exe, 0o755);
@@ -58,7 +58,7 @@ describe("findCli", () => {
   });
 
   it("on Windows, tries PATHEXT extensions", () => {
-    const winDir = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-vscode-win-"));
+    const winDir = makeTmpDir("a4sx-vscode-win-");
     const cmd = path.join(winDir, "a4sx.CMD");
     fs.writeFileSync(cmd, "");
     try {
@@ -76,12 +76,12 @@ describe("findCli", () => {
     let otherExe: string;
 
     before(() => {
-      home = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-vscode-home-"));
+      home = makeTmpDir("a4sx-vscode-home-");
       fs.mkdirSync(path.join(home, ".local", "bin"), { recursive: true });
       homeExe = path.join(home, ".local", "bin", "a4sx");
       fs.writeFileSync(homeExe, "#!/bin/sh\n");
       fs.chmodSync(homeExe, 0o755);
-      other = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-vscode-other-"));
+      other = makeTmpDir("a4sx-vscode-other-");
       otherExe = path.join(other, "a4sx");
       fs.writeFileSync(otherExe, "#!/bin/sh\n");
       fs.chmodSync(otherExe, 0o755);
@@ -106,8 +106,8 @@ describe("findCli", () => {
     });
 
     it("on Windows: a4sx.cliPath, then PATH, then the installer's folder (a stale PATH still finds the installed a4sx.cmd)", () => {
-      const installer = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-vscode-programs-"));
-      const onPath = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-vscode-winpath-"));
+      const installer = makeTmpDir("a4sx-vscode-programs-");
+      const onPath = makeTmpDir("a4sx-vscode-winpath-");
       const installed = path.join(installer, "a4sx.cmd");
       const pathCmd = path.join(onPath, "a4sx.cmd");
       fs.writeFileSync(installed, "@echo off\r\n");
@@ -136,7 +136,7 @@ describe("findCli", () => {
 
     it("tries the fallback directories in order, skipping ones without an executable a4sx", () => {
       assert.deepStrictEqual(findCli("", { pathEnv: "", platform: "darwin", fallbackDirs: ["/nonexistent", dir, other] }), { found: true, path: exe });
-      const noExec = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-vscode-noexec-"));
+      const noExec = makeTmpDir("a4sx-vscode-noexec-");
       const noExecFile = path.join(noExec, "a4sx");
       fs.writeFileSync(noExecFile, "");
       fs.chmodSync(noExecFile, 0o644);

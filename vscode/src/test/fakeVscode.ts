@@ -461,7 +461,7 @@ delete process.env.A4SX_MESH_SESSION;
 {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const fs = require("fs"), os = require("os"), path = require("path");
-  const stand = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-fake-claude-")), process.platform === "win32" ? "claude.exe" : "claude");
+  const stand = path.join(require("./tmp").makeTmpDir("a4sx-fake-claude-"), process.platform === "win32" ? "claude.exe" : "claude");
   fs.writeFileSync(stand, "", { mode: 0o755 });
   process.env.A4SX_CLAUDE = stand;
 }
