@@ -6,8 +6,8 @@
 // agent host's). The CLI is a fake runner.
 import * as assert from "assert";
 import * as fs from "fs";
-import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { calls, fakeMemento, resetCalls } from "../fakeVscode";
 import { CELLS_LIST_ARGS, MIN_CELL_CONSENT_CLI, NEW_CELL_ARGS, REDUCED_FLAG } from "../../cells";
 import { CELL_CMD_TEXTS, CELL_START_TEXTS, CellCommandDeps, cliAsksConsent, CONSENT_KEY, copyCellLaunch, newCell, startCell } from "../../cellCommands";
@@ -22,7 +22,7 @@ const CLI = "/opt/a4sx/a4sx";
 const ANSWER = [{ mesh_id: MESH, mesh_name: "Test mesh", name: "kartanwk8-cell01", instance_id: "ins_K8", created: "2026-11-19T10:00:00Z", standalone: false, default: true, needs_approval: false, duplicate: false }];
 
 function tmpdir(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-consent-test-"));
+  return makeTmpDir("a4sx-consent-test-");
 }
 
 function harness(version: string | undefined) {

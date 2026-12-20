@@ -7,8 +7,8 @@
  */
 import * as assert from "assert";
 import * as fs from "fs";
-import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { calls, fakeMemento, resetCalls } from "../fakeVscode";
 import {
   CELL_ACTION_TEXTS, CellActionDeps, cellLastMessages, cellWhyMessage, CMD_CELL_EXPLAIN, CMD_CELL_FROM_SAVED, CMD_CELL_MESSAGES, CMD_CELL_SAVE, deliveriesArgs, explainArgs,
@@ -61,7 +61,7 @@ function harness(answers: Answers = {}) {
     }
     return { code: 0, stdout: "", stderr: "" };
   };
-  const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-2301e56-"));
+  const tmp = () => makeTmpDir("a4sx-2301e56-");
   const provider = new CellsProvider({ resolve: () => ({ kind: "found", path: CLI }), run, server: () => BASE, onState: () => undefined });
   const deps: CellActionDeps = {
     state: fakeMemento() as any, cliDir: undefined, provider, resolve: () => ({ kind: "found", path: CLI }), run,
@@ -80,7 +80,7 @@ const remote = (own = true, name = "desk-agent", ins = "ins_D1") => new RemoteCe
 
 /** Records the cell's last conversation as the CLI does, with its transcript; returns the transcript's path. */
 function recordConversation(h: ReturnType<typeof harness>, name: string, ins: string, withTranscript = true): string {
-  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-2301e56-cwd-"));
+  const cwd = makeTmpDir("a4sx-2301e56-cwd-");
   const stateFile = path.join(h.deps.stateDir!, "agents", name, "state", CELL_LAST_SESSION_FILE);
   fs.mkdirSync(path.dirname(stateFile), { recursive: true });
   fs.writeFileSync(stateFile, JSON.stringify({ v: 1, cells: { [ins]: { sid: SID, cwd, at: "2026-11-21T16:00:00Z" } } }));

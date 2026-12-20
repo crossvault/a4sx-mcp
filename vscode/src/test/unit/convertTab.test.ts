@@ -7,6 +7,7 @@ import * as assert from "assert";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { calls, fakeMemento, fakeSecrets, resetCalls } from "../fakeVscode";
 import * as ext from "../../extension";
 import { newCellRunArgs } from "../../cells";
@@ -56,7 +57,7 @@ function harness(state = fakeMemento(), resolution: CliResolution = { kind: "fou
 
 /** A temp projects dir with transcripts as Claude Code files them: <projects>/<folder name>/<session id>.jsonl. */
 function projects() {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-convert-"));
+  const root = makeTmpDir("a4sx-convert-");
   const dir = path.join(root, "projects");
   let clock = Date.parse("2026-11-01T12:00:00Z");
   return {

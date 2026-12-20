@@ -4,8 +4,8 @@
 // rules (cli/amdx.py), symlinked folders, the streamed atomic write, and memory on a large transcript.
 import * as assert from "assert";
 import * as fs from "fs";
-import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import {
   claudeProjectsDir, claudeStringHash, cliConfigDir, projectDirName, resolvedCwd, rewriteLine, SeedError, seedTranscript, writeAtomic,
 } from "../../nativeSeed";
@@ -15,7 +15,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{1
 const b64 = (s: string) => Buffer.from(s, "utf8").toString("base64");
 
 function tmpdir(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-seed-"));
+  return makeTmpDir("a4sx-seed-");
 }
 
 function rmTree(dir: string): void {

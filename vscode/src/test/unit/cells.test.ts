@@ -6,8 +6,8 @@
 import * as assert from "assert";
 import { execFileSync } from "child_process";
 import * as fs from "fs";
-import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { calls, fakeMemento, fakeSecrets, resetCalls } from "../fakeVscode";
 import * as ext from "../../extension";
 import {
@@ -45,7 +45,7 @@ const CLI_ANSWER = [
 ];
 
 function tmpdir(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-cells-test-"));
+  return makeTmpDir("a4sx-cells-test-");
 }
 
 /** A file standing in for an installed claude. */

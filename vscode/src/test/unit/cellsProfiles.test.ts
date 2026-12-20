@@ -6,8 +6,8 @@
 // fake runner; nothing reaches a network or a shell.
 import * as assert from "assert";
 import * as fs from "fs";
-import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { calls, fakeMemento, resetCalls } from "../fakeVscode";
 import * as ext from "../../extension";
 import {
@@ -676,7 +676,7 @@ describe("Run as cell in terminal", () => {
 
 describe("a saved session on this computer", () => {
   function tmp(): string {
-    return fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-local-")));
+    return fs.realpathSync(makeTmpDir("a4sx-local-"));
   }
 
   it("the slug: from sessions[0] (lib-…) or the id (col-lib-…); it matches the session id's first 12 letters and digits", () => {

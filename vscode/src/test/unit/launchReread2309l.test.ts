@@ -3,8 +3,8 @@
 /** #2309 (l), cell01: a cell started in a terminal from the Cells view stayed "stored" until a Refresh. */
 import * as assert from "assert";
 import * as fs from "fs";
-import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { calls, fakeMemento, resetCalls } from "../fakeVscode";
 import { CELLS_LIST_ARGS } from "../../cells";
 import { CellCommandDeps, newCell, startCell } from "../../cellCommands";
@@ -30,7 +30,7 @@ function harness() {
   const rereads: number[][] = [];
   const real = provider.rereadCellsSoon.bind(provider);
   provider.rereadCellsSoon = (delays?: readonly number[]) => { rereads.push([...(delays ?? CELLS_LAUNCH_REREADS_MS)]); };
-  const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-l-test-"));
+  const tmp = () => makeTmpDir("a4sx-l-test-");
   const deps: CellCommandDeps = {
     state: fakeMemento() as any, cliDir: undefined, provider, resolve: () => ({ kind: "found", path: CLI }), run,
     server: () => "https://session-exchange.com", defaultServer: "https://session-exchange.com", folder: async () => "/w/proj",

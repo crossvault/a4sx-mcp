@@ -5,8 +5,8 @@
 // and the profiles:read prompt. The server is faked; files go to a temp HOME / CLAUDE_CONFIG_DIR.
 import * as assert from "assert";
 import * as fs from "fs";
-import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { calls, fakeMemento, fakeSecrets, resetCalls } from "../fakeVscode";
 import * as ext from "../../extension";
 import * as api from "../../api";
@@ -81,7 +81,7 @@ function rmTree(dir: string): void {
 beforeEach(() => {
   resetCalls();
   resetPromptForTests();
-  home = fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-home-"));
+  home = makeTmpDir("a4sx-home-");
   process.env.HOME = home;
   process.env.CLAUDE_CONFIG_DIR = path.join(home, "claude-cfg");
   process.env.PATH = "/usr/bin";   // CLAUDE's folder is not on PATH: the command uses its absolute path

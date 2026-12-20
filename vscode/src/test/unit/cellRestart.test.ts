@@ -8,6 +8,7 @@ import * as assert from "assert";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { calls, fakeMemento, resetCalls } from "../fakeVscode";
 import { cellLaunchArgs, CELLS_LIST_ARGS, LocalCell } from "../../cells";
 import {
@@ -30,7 +31,7 @@ const CLI = "/opt/a4sx/a4sx";
 const EXE = process.platform === "win32" ? "claude.exe" : "claude";
 
 function tmpdir(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), "a4sx-restart-test-"));
+  return makeTmpDir("a4sx-restart-test-");
 }
 
 function write(file: string, text = ""): string {

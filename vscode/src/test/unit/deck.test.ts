@@ -6,6 +6,7 @@ import { execFileSync } from "child_process";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
+import { makeTmpDir } from "../tmp";
 import { calls, fakeMemento, resetCalls } from "../fakeVscode";
 import { CellCommandDeps, startDeckRequest } from "../../cellCommands";
 import { CellsProvider, CliOutput } from "../../cellsView";
@@ -29,7 +30,7 @@ const REFUSED: unknown[] = [
 ];
 
 function tmp(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), "deck-test-"));   // 0700
+  return makeTmpDir("deck-test-");   // 0700
 }
 
 /** A stand-in home folder (0700) and a project folder in it. */
